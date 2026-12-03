@@ -601,7 +601,7 @@ footer { padding-block: 22px 28px; font-size: .8rem; color: var(--ink-soft); dis
       <div class="sec-head reveal">
         <span class="chap">01 — Featured</span>
         <h2>Mapping mangroves from the ground and from the air</h2>
-        <p>Capstone, 2026. A conservation map that residents can draw on, experts can review, and drones can fill in.</p>
+        <p>Capstone, 2026. A conservation map that residents can draw on, experts can review, and drones can fill in. Live at <a href="https://mangrovemap.tech" target="_blank" rel="noopener">mangrovemap.tech</a>.</p>
       </div>
 
       <div class="story reveal stagger">
@@ -613,32 +613,35 @@ footer { padding-block: 22px 28px; font-size: .8rem; color: var(--ink-soft); dis
         <article>
           <b>The system</b>
           <h3>One pipeline from satellite, drone, and review</h3>
-          <p>People draw on a map or upload an orthomosaic. Models find extent and suggest genus. Experts approve before anything is published.</p>
+          <p>People draw on a map, import a shapefile, walk the boundary with their phone's GPS, or upload drone imagery. Models find extent and suggest genus. Experts approve before anything is published.</p>
         </article>
         <article>
           <b>The result</b>
           <h3>A history the map can play back</h3>
-          <p>Yearly observations and planting notes stay with each area, so change over time is visible instead of starting over every season.</p>
+          <p>Yearly observations, field photos and planting notes stay with each area, and the totals are checked against satellite records back to 1985 and the province's official figures.</p>
         </article>
       </div>
 
       <div class="intro reveal">
         <div>
           <h3>MangroveMap</h3>
-          <p>A web system for mapping and monitoring mangrove areas in Southern Leyte. Residents draw mangrove areas on a satellite map or upload drone orthomosaics. A U-Net model finds the mangrove extent, a YOLO model suggests the genus, and experts approve each area before it is published.</p>
+          <p>A web system for mapping and monitoring mangrove areas in Southern Leyte, live since December 2026 on its own server. Residents draw mangrove areas on a satellite map, trace them on foot with their phone's GPS, or upload drone orthomosaics and photos. A U-Net or a hosted RF-DETR model finds the mangrove extent, YOLO or RF-DETR outlines each tree canopy and suggests its genus, and experts approve each area before it is published.</p>
           <p>Experts record yearly observations and planting recommendations, so every area keeps a history that the map plays back as a "Changes over time" timeline.</p>
           <div class="stack" aria-label="Technologies">
-            <span class="chip">Laravel 13</span><span class="chip">PHP 8.3</span><span class="chip">MySQL 8 spatial</span><span class="chip">Leaflet</span><span class="chip">Tailwind 4</span><span class="chip">GDAL</span><span class="chip">PyTorch U-Net</span><span class="chip">Ultralytics YOLO</span><span class="chip">Queues</span><span class="chip">PWA</span>
+            <span class="chip">Laravel 13</span><span class="chip">PHP 8.3</span><span class="chip">MySQL 8 spatial</span><span class="chip">Leaflet</span><span class="chip">Tailwind 4</span><span class="chip">GDAL</span><span class="chip">PyTorch U-Net</span><span class="chip">Ultralytics YOLO</span><span class="chip">Roboflow RF-DETR</span><span class="chip">Queues</span><span class="chip">Web Push</span><span class="chip">PWA</span><span class="chip">Ubuntu VPS</span>
           </div>
-          <a class="btn" href="https://github.com/jing378/MangroveMap" target="_blank" rel="noopener">Source on GitHub</a>
+          <div class="links">
+            <a class="btn primary" href="https://mangrovemap.tech" target="_blank" rel="noopener">Open the live site</a>
+            <a class="btn" href="https://github.com/jing378/MangroveMap" target="_blank" rel="noopener">Source on GitHub</a>
+          </div>
         </div>
         <div class="facts">
           <div class="fact"><b data-count="3">3</b><span>user roles: resident, expert, admin</span></div>
-          <div class="fact"><b data-count="2">2</b><span>AI models: extent + genus</span></div>
+          <div class="fact"><b data-count="4">4</b><span>AI models: U-Net, YOLO, 2 RF-DETR</span></div>
           <div class="fact"><b data-count="16">16</b><span>Eloquent models</span></div>
-          <div class="fact"><b data-count="42">42</b><span>database migrations</span></div>
-          <div class="fact"><b data-count="46">46</b><span>feature and unit test files</span></div>
-          <div class="fact"><b data-count="45">45</b><span>commits, May to Nov 2026</span></div>
+          <div class="fact"><b data-count="56">56</b><span>database migrations</span></div>
+          <div class="fact"><b data-count="85">85</b><span>feature and unit test files</span></div>
+          <div class="fact"><b data-count="122">122</b><span>commits, May to Dec 2026</span></div>
         </div>
       </div>
 
@@ -703,10 +706,10 @@ footer { padding-block: 22px 28px; font-size: .8rem; color: var(--ink-soft); dis
           <h4>GDAL on Windows and Linux</h4>
           <p>A command runner wraps GDAL in the QGIS environment on Windows and calls it directly on Linux. Long jobs run on a dedicated queue with timeouts tuned so retries never overlap.</p>
         </div>
-        <div class="hl" data-skills="python torch yolo laravel">
+        <div class="hl" data-skills="python torch yolo rfdetr laravel">
           <span class="label">Applied ML</span>
-          <h4>Two models, one review screen</h4>
-          <p>PHP calls Python inference scripts that report JSON. Admins upload and validate new weights in the app. The genus suggestion recounts live as the owner edits areas, without rerunning the model.</p>
+          <h4>Local or hosted models, one review screen</h4>
+          <p>PHP calls Python inference scripts that report JSON, or hosted Roboflow workflows with the local models as fallback. Admins upload and validate new weights in the app. The genus suggestion recounts live as the owner edits areas, without rerunning the model.</p>
         </div>
         <div class="hl" data-skills="laravel mysql testing">
           <span class="label">Workflow</span>
@@ -722,6 +725,21 @@ footer { padding-block: 22px 28px; font-size: .8rem; color: var(--ink-soft); dis
           <span class="label">Frontend</span>
           <h4>Map UI that works in the field</h4>
           <p>Leaflet with satellite imagery and OpenStreetMap place labels, a generated dark theme, swipe gestures on mobile, and installable as a PWA.</p>
+        </div>
+        <div class="hl" data-skills="js leaflet laravel">
+          <span class="label">Field work</span>
+          <h4>Walk the boundary with GPS</h4>
+          <p>On site, a phone traces the boundary as you walk. Weak readings are skipped, corners wait for ±5 m, and GPS drift is told apart from real walking. Geotagged photos land on the map from their EXIF location.</p>
+        </div>
+        <div class="hl" data-skills="python torch yolo rfdetr testing">
+          <span class="label">Validation</span>
+          <h4>Checked against other sources</h4>
+          <p>Approved hectares sit beside the province's official figures and 40 years of Global Mangrove Watch satellite data. Each AI draft is scored against the reviewed boundary (IoU, precision, recall, F1).</p>
+        </div>
+        <div class="hl" data-skills="linux queues pwa laravel">
+          <span class="label">Production</span>
+          <h4>Deployed and notifying</h4>
+          <p>Runs on an Ubuntu VPS with Nginx, HTTPS and Supervisor-managed queue workers, deployed with one script. Reviews and alerts reach users in the app, by email, and as phone notifications through Web Push.</p>
         </div>
       </div>
     </div>
@@ -741,6 +759,7 @@ footer { padding-block: 22px 28px; font-size: .8rem; color: var(--ink-soft); dis
           <li><button class="skill" type="button" data-k="queues" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="10" width="18" height="4" rx="1.5"/><rect x="3" y="16" width="18" height="4" rx="1.5"/></svg><span>Queues</span></button></li>
           <li><button class="skill" type="button" data-k="api" aria-pressed="false"><img class="ic" src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/openapi/openapi-original.svg" alt="" width="18" height="18"><span>REST APIs</span></button></li>
           <li><button class="skill" type="button" data-k="testing" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-7"/></svg><span>PHPUnit</span></button></li>
+          <li><button class="skill" type="button" data-k="linux" aria-pressed="false"><img class="ic" src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/ubuntu/ubuntu-original.svg" alt="" width="18" height="18"><span>Ubuntu + Nginx</span></button></li>
         </ul></div>
         <div><span class="label">Frontend</span><ul>
           <li><button class="skill" type="button" data-k="js" aria-pressed="false"><img class="ic" src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/javascript/javascript-original.svg" alt="" width="18" height="18"><span>JavaScript</span></button></li>
@@ -757,6 +776,7 @@ footer { padding-block: 22px 28px; font-size: .8rem; color: var(--ink-soft); dis
           <li><button class="skill" type="button" data-k="python" aria-pressed="false"><img class="ic" src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/python/python-original.svg" alt="" width="18" height="18"><span>Python</span></button></li>
           <li><button class="skill" type="button" data-k="torch" aria-pressed="false"><img class="ic" src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/pytorch/pytorch-original.svg" alt="" width="18" height="18"><span>PyTorch U-Net</span></button></li>
           <li><button class="skill" type="button" data-k="yolo" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></svg><span>YOLO</span></button></li>
+          <li><button class="skill" type="button" data-k="rfdetr" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c3-8 6-11 8-11s5 3 8 11"/><circle cx="12" cy="7" r="2.5"/></svg><span>Roboflow RF-DETR</span></button></li>
         </ul></div>
       </div>
       <div class="skill-out" id="skillOut" aria-live="polite"><p class="skill-empty">Select a skill — I'll explain it, how it works, and where I used it on this page.</p></div>
@@ -1237,17 +1257,19 @@ document.querySelectorAll('.copy').forEach(function (b) {
   const USED = {
     laravel: 'MangroveMap (whole app), Bus Reservation System (rebuilt from legacy PHP), Notes PWA, Workout tracker, Todo app',
     mysql: 'MangroveMap: barangay lookup with MySQL spatial functions, GeoJSON delineations; Bus Reservation: buses, routes, trips, seats and bookings; Workout tracker relations',
-    queues: 'MangroveMap: dedicated drone-imagery queue for GDAL, segmentation and tiling jobs',
+    queues: 'MangroveMap: dedicated drone-imagery queue for GDAL, segmentation and tiling jobs, run by Supervisor in production',
     api: 'Notes PWA: basic REST API (lab manual 8)',
-    testing: 'MangroveMap: 46 feature and unit test files on in-memory SQLite',
-    js: 'MangroveMap: parallel chunked uploader, map editor, live genus preview; Bus Reservation: seat picker and live weather',
+    testing: 'MangroveMap: 85 feature and unit test files on in-memory SQLite',
+    js: 'MangroveMap: parallel chunked uploader, map editor, live genus preview, GPS boundary walking, in-browser shapefile import; Bus Reservation: seat picker and live weather',
     leaflet: 'MangroveMap: satellite map, delineation drawing, "Changes over time" timeline',
     tailwind: 'MangroveMap: UI with Tailwind 4 and a generated dark theme',
     pwa: 'MangroveMap (installable app), Notes PWA',
     gdal: 'MangroveMap: mosaics, XYZ tiles, reprojection; Tile Explorer dataset tiles',
-    python: 'MangroveMap: predict.py and predict_genus.py inference scripts',
+    python: 'MangroveMap: predict.py, predict_genus.py and predict_roboflow.py inference scripts; satellite history built from Global Mangrove Watch',
     torch: 'MangroveMap: U-Net mangrove extent segmentation',
-    yolo: 'MangroveMap: genus suggestion from a YOLO segmentation model'
+    yolo: 'MangroveMap: genus suggestion from a YOLO segmentation model',
+    rfdetr: 'MangroveMap: hosted Roboflow workflows for mangrove extent (semantic segmentation) and tree canopies by genus (instance segmentation), with the local models as fallback',
+    linux: 'MangroveMap: production server at mangrovemap.tech with Nginx, MySQL, HTTPS, Supervisor queue workers and a one-command deploy script'
   };
   const INTRO = {
     laravel: { kind: 'PHP framework', what: 'Laravel is a free, open-source PHP web framework created by Taylor Otwell in 2011 to build modern, scalable web applications. It follows the MVC (Model-View-Controller) pattern and is one of the most popular PHP frameworks today.', how: 'Every request enters through public/index.php, passes through middleware (login, roles, CSRF protection) and is matched by the router to a controller. Controllers use Eloquent models to read and write the database, then return a Blade view or JSON. Slow work is pushed to queued jobs, and migrations keep the database schema in version control.' },
@@ -1264,7 +1286,9 @@ document.querySelectorAll('.copy').forEach(function (b) {
     geojson: { kind: 'Data format', what: 'GeoJSON is an open format for describing geographic shapes and their attributes using JSON. It was created in 2008 by a group of developers and standardised by the IETF as RFC 7946 in 2016.', how: 'A FeatureCollection holds Features. Each Feature has a geometry (Point, LineString, Polygon...) written as longitude/latitude coordinate lists, plus a properties object for data like genus or area. Leaflet, MySQL and most GIS tools read it directly.' },
     python: { kind: 'Programming language', what: 'Python is a free, open-source, general-purpose programming language created by Guido van Rossum and first released in 1991. Known for its clean, readable syntax, it is the leading language for data science and machine learning.', how: 'Code runs through an interpreter with readable, indentation-based syntax. Its strength is its libraries: NumPy for arrays, rasterio for geodata, PyTorch and Ultralytics for models. The Laravel app runs Python scripts as separate processes and reads their JSON output.' },
     torch: { kind: 'ML framework + model', what: 'PyTorch is a free, open-source deep-learning framework released by Facebook\'s AI Research lab (now Meta AI) in 2016. U-Net is a neural network architecture for image segmentation, introduced in 2015 by Olaf Ronneberger, Philipp Fischer and Thomas Brox at the University of Freiburg, originally for medical images.', how: 'U-Net has an encoder that shrinks the image while learning features, and a decoder that expands it back to full size, with skip connections carrying fine detail across. Trained on labelled drone images, it outputs a mask where each pixel is "mangrove" or "not mangrove", which is then turned into map polygons.' },
-    yolo: { kind: 'Object detection model', what: 'YOLO ("You Only Look Once") is a family of real-time object detection models introduced by Joseph Redmon and colleagues in 2015. Newer versions, such as YOLOv8 and YOLO11, are developed by the company Ultralytics and can also outline each object (segmentation).', how: 'The image passes through the network once, and it predicts boxes, class labels and confidence scores for every object at the same time. The segmentation version also outputs each object\'s outline. Here each detected object is a tree canopy and each class is a mangrove genus.' }
+    yolo: { kind: 'Object detection model', what: 'YOLO ("You Only Look Once") is a family of real-time object detection models introduced by Joseph Redmon and colleagues in 2015. Newer versions, such as YOLOv8 and YOLO11, are developed by the company Ultralytics and can also outline each object (segmentation).', how: 'The image passes through the network once, and it predicts boxes, class labels and confidence scores for every object at the same time. The segmentation version also outputs each object\'s outline. Here each detected object is a tree canopy and each class is a mangrove genus.' },
+    rfdetr: { kind: 'Hosted vision model', what: 'RF-DETR is a real-time detection and segmentation model released by Roboflow in 2025, built on the transformer-based DETR (DEtection TRansformer) design that Facebook AI Research introduced in 2020. Roboflow is a platform for labelling datasets, training models and running them through hosted workflows.', how: 'A transformer looks at the whole image at once and predicts a fixed set of objects directly, without anchor boxes or a separate duplicate-removal step. Here the app cuts the drone image into tiles, sends each to a Roboflow workflow over HTTPS and stitches the returned masks and canopy outlines back together.' },
+    linux: { kind: 'Server platform', what: 'Ubuntu is a free Linux distribution first released by Canonical in 2004 and widely used for servers. Nginx is a free, open-source web server created by Igor Sysoev and released in 2004, known for handling many connections with little memory.', how: 'Nginx receives each HTTPS request and passes PHP requests to PHP-FPM, which runs the Laravel app, while serving static files itself. Supervisor keeps the background queue workers running and restarts them if they stop, and a certificate from Let\'s Encrypt (renewed by Certbot) provides HTTPS.' }
   };
   document.querySelectorAll('.skill .ic').forEach(function (ic) {
     const t = document.createElement('span'); t.className = 'tile'; t.setAttribute('aria-hidden', 'true');
